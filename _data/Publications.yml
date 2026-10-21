@@ -2,6 +2,13 @@ subject: Publications
 listing-order: 3
 icon: "assets/img/flask.svg"
 contents:
+  - title: 2027
+    paper:
+      - name: "Prompt Less, Infer More: Static Analysis-Guided LLM Type Annotation for Python"
+        authors: "<u>Wonseok Oh</u>, Michael Pradel, Hakjoo Oh"
+        venue: "ICSE 2027"
+        link: "https://conf.researchr.org/home/icse-2027"
+        conference: "IEEE/ACM International Conference on Software Engineering"
   - title: 2026
     paper:
       - name: "Pig: Leveraging Large Language Models for Python Library Migrations"

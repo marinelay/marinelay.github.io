@@ -39,8 +39,13 @@ BoldItalicFont = Erewhon-BoldItalic,
 SmallCapsFeatures = {Letters = SmallCaps}
 ]{Erewhon-Regular}
 
-\newfontfamily\emojifont{Segoe UI Emoji}
-\newcommand{\awardemoji}{{\emojifont 🏆}}
+\IfFontExistsTF{Segoe UI Emoji}{
+    \newfontfamily\emojifont{Segoe UI Emoji}
+    \newcommand{\awardemoji}{{\emojifont 🏆}}
+}{
+    \usepackage{fontawesome5}
+    \newcommand{\awardemoji}{\faTrophy}
+}
 
 \usepackage{color} % Required for custom colors
 \definecolor{slateblue}{rgb}{0.17,0.22,0.34}
