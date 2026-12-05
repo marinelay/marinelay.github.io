@@ -2,222 +2,143 @@
 <html lang="en">
 {% assign meta = "" | split: "" %}
 {% for yml_file in site.data %}
-  {% assign meta = meta | push:yml_file[1] %}
+  {% assign meta = meta | push: yml_file[1] %}
 {% endfor %}
 {% assign meta = meta | sort: 'listing-order' %}
 
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ site.title }}</title>
   {% seo %}
-
-  <link rel="icon" type="image/png" href="{{ site.icon_img | prepend: site.baseurl }}">
-  <link rel="shortcut icon" type="image/png" href="{{ site.icon_img | prepend: site.baseurl }}">
-  <link rel="stylesheet" href="{{ 'assets/css/style.css' | prepend: site.baseurl }}">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="{{ site.icon_img | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ 'assets/css/style.css' | relative_url }}">
 </head>
 
 <body>
-  <div class="page-shell">
-    <header id="navbar-main" class="navbar">
-      <div class="navbar-inner">
-        <a class="navbar-brand" href="#about">{{ site.name }}</a>
-        <button class="navbar-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
-        <nav class="navbar-menu" aria-label="Main navigation">
-          <a href="#about">Home</a>
-          {% for subject in meta %}
-            <a href="#{{ subject.subject | slugify }}">{{ subject.subject }}</a>
-          {% endfor %}
+  <main class="page">
+    <header class="intro">
+      <div class="intro-text">
+        <h1>{{ site.name }}</h1>
+        <p class="role">{{ site.job }} · Korea University</p>
+        <p class="bio">
+          Ph.D. student in Computer Science at Korea University, working on programming languages, software engineering, and program analysis.
+        </p>
+        <nav class="links" aria-label="Contact and profiles">
+          {% if site.email %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}
+          {% if site.github_username %}<a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noreferrer">GitHub</a>{% endif %}
+          <a href="https://scholar.google.com/citations?user=owToV1kAAAAJ&hl=ko&oi=ao" target="_blank" rel="noreferrer">Google Scholar</a>
+          {% if site.cv %}<a href="{{ site.cv | relative_url }}" target="_blank" rel="noreferrer">CV</a>{% endif %}
         </nav>
       </div>
+      <img class="photo" src="{{ site.profile_img | relative_url }}" alt="{{ site.name }}">
     </header>
 
-    <main>
-      <section id="about" class="home-section first-section">
-        <div class="section-shell about-shell">
-          <div class="about-grid">
-            <div class="about-photo-wrap">
-              <img class="about-photo" src="{{ site.profile_img | prepend: site.baseurl }}" alt="{{ site.name }}">
-            </div>
-            <div class="about-copy">
-              <div class="section-heading">
-                <p>About</p>
-                <h1>{{ site.name }}</h1>
-              </div>
-              <p class="about-role">{{ site.job }}</p>
-              <p class="about-text">
-                Ph.D. student in Computer Science at Korea University, working on programming languages, software engineering, and program analysis.
-              </p>
-              {% if site.email %}
-                <p class="about-email">Email: {{ site.email }}</p>
-              {% endif %}
-              <div class="about-links">
-                {% if site.github_username %}
-                  <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noreferrer">GitHub</a>
-                {% endif %}
-                <a href="https://scholar.google.com/citations?user=owToV1kAAAAJ&hl=ko&oi=ao" target="_blank" rel="noreferrer">Google Scholar</a>
-                {% if site.cv %}
-                  <a href="{{ site.cv | prepend: site.baseurl }}" target="_blank" rel="noreferrer">CV</a>
-                {% endif %}
-                {% if site.address %}
-                  <a href="https://www.google.com/maps/search/{{ site.address }}" target="_blank" rel="noreferrer">{{ site.address }}</a>
-                {% endif %}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+    {% for subject in meta %}
+      <section id="{{ subject.subject | slugify }}">
+        <h2>{{ subject.subject }}</h2>
 
-      {% for subject in meta %}
-        <section id="{{ subject.subject | slugify }}" class="home-section">
-          <div class="section-shell content-shell">
-            <div class="section-heading section-heading-with-icon">
-              <span class="section-icon-wrap">
-                <img class="section-icon" src="{{ subject.icon | prepend: site.baseurl }}" alt="{{ subject.subject }}">
-              </span>
-              <div>
-                <h2>{{ subject.subject }}</h2>
-              </div>
-            </div>
+        {% case subject.subject %}
 
-            <div class="section-body{% if subject.subject == "Talks" %} section-body-compact talk-list talk-list-card{% endif %}">
-              {% for member in subject.contents %}
-                <article class="content-card{% if subject.subject == "Talks" %} talk-entry{% endif %}{% if subject.subject == "Publications" %} publication-card{% endif %}">
-                  {% if subject.subject == "Talks" %}
-                    <div class="talk-meta">
-                      <div class="talk-title">{{ member.talk_title }}</div>
-                      <div class="talk-info">
-                        <span class="content-date">
-                          <img src="{{ 'assets/img/calendar.webp' | prepend: site.baseurl }}" alt="date">
-                          <span class="date-text">{{ member.date }}</span>
-                        </span>
-                        {% if member.venue_link and member.venue_link != "" %}
-                          <a class="talk-venue" href="{{ member.venue_link }}" target="_blank" rel="noreferrer">@ {{ member.venue }}</a>
-                        {% else %}
-                          <span class="talk-venue-text">{{ member.venue }}</span>
-                        {% endif %}
-                      </div>
-                      {% if member.pdf and member.pdf != "" %}
-                        <div class="talk-actions">
-                          <a class="talk-pdf" href="{{ member.pdf }}" target="_blank" rel="noreferrer">PDF</a>
-                        </div>
-                      {% endif %}
-                    </div>
+        {% when "Publications" %}
+          <ol class="pubs">
+            {% for group in subject.contents %}
+              {% for paper in group.paper %}
+                {% assign parts = paper.venue | split: " " %}
+                {% assign conf = parts[0] %}
+                {% assign yy = parts[1] | slice: 2, 2 %}
+                {% assign track = parts[2] %}
+                {% assign award_list = "" | split: "" %}
+                {% if paper.awards %}
+                  {% assign award_list = paper.awards %}
+                {% elsif paper.award %}
+                  {% assign award_list = award_list | push: paper.award %}
+                {% endif %}
+                <li class="pub">
+                  {% capture venue_label %}{{ conf }} '{{ yy }}{% if track %}<span class="venue-sub">{{ track }}</span>{% endif %}{% endcapture %}
+                  {% if paper.link and paper.link != "" %}
+                    <a class="venue" href="{{ paper.link }}" target="_blank" rel="noreferrer" title="{{ paper.conference }}">{{ venue_label }}</a>
                   {% else %}
-                    <div class="content-header">
-                      {{ member.title | markdownify }}
-                      {% if member.date %}
-                        <span class="content-date">
-                          <img src="{{ 'assets/img/calendar.webp' | prepend: site.baseurl }}" alt="date">
-                          {{ member.date }}
-                        </span>
-                      {% endif %}
-                    </div>
-
-                    {% for item in member %}
-                      {% if item[0] != "title" and item[0] != "date" %}
-                        {% assign key = item[0] %}
-                        {% assign value = item[1] %}
-
-                        {% if key == "paper" %}
-                          <ul class="paper-list">
-                            {% for paper in value %}
-                              {% if paper.info %}
-                                {% assign title = paper.info[0] %}
-                                {% assign authors = paper.info[1] %}
-                                {% assign venue = paper.info[2] %}
-                                {% assign venue_link = paper.info[3] %}
-                                {% assign conference = paper.info[4] %}
-                                {% assign paper_link = paper.info[5] %}
-                                {% assign award = paper.info.award %}
-                                {% assign awards = paper.info.awards %}
-                              {% else %}
-                                {% assign title = paper.name %}
-                                {% assign authors = paper.authors %}
-                                {% assign venue = paper.venue %}
-                                {% assign venue_link = paper.link %}
-                                {% assign conference = paper.conference %}
-                                {% assign paper_link = paper.paper_link %}
-                                {% assign award = paper.award %}
-                                {% assign awards = paper.awards %}
-                              {% endif %}
-                              <li class="paper-item">
-                                <div class="paper-title"><strong>{{ title }}</strong></div>
-                                <div class="paper-authors">{{ authors }}</div>
-                                <div class="publication-meta">
-                                  <div class="publication-venue-row">
-                                    {% if venue_link and venue_link != "" %}
-                                      <a class="publication-venue-link" href="{{ venue_link }}" target="_blank" rel="noreferrer">{{ venue }}</a>
-                                    {% else %}
-                                      <span class="publication-venue-link publication-venue-text">{{ venue }}</span>
-                                    {% endif %}
-                                  </div>
-                                  <div class="publication-conference">{{ conference }}</div>
-                                </div>
-                                {% if awards %}
-                                  <div class="paper-awards paper-award-list">
-                                    {% for award_item in awards %}
-                                      <span class="paper-award-inline">
-                                        <span class="award-badge" aria-label="Award" title="Award">🏆</span>{{ award_item }}
-                                      </span>
-                                    {% endfor %}
-                                  </div>
-                                {% elsif award %}
-                                  <div class="paper-award">
-                                    <span class="award-badge" aria-label="Award" title="Award">🏆</span>
-                                    <span>{{ award }}</span>
-                                  </div>
-                                {% endif %}
-                                {% capture paper_links %}
-                                  {% if paper_link and paper_link != "" %}
-                                    <a href="{{ paper_link | escape }}" target="_blank" rel="noreferrer">Paper</a>
-                                  {% endif %}
-                                  {% if paper.doi and paper.doi != "" %}
-                                    <a href="https://doi.org/{{ paper.doi | escape }}" target="_blank" rel="noreferrer">DOI</a>
-                                  {% endif %}
-                                  {% if paper.repo_link and paper.repo_link != "" %}
-                                    <a href="{{ paper.repo_link | escape }}" target="_blank" rel="noreferrer">GitHub</a>
-                                  {% endif %}
-                                {% endcapture %}
-                                {% assign paper_links = paper_links | strip %}
-                                {% if paper_links != "" %}
-                                  <div class="paper-links">
-                                    {{ paper_links }}
-                                  </div>
-                                {% endif %}
-                              </li>
-                            {% endfor %}
-                          </ul>
-                        {% else %}
-                          {% if item[1].first %}
-                            <ul class="plain-list">
-                              {% for subitem in item[1] %}
-                                <li>{{ subitem | markdownify }}</li>
-                              {% endfor %}
-                            </ul>
-                          {% else %}
-                            <div class="plain-text">{{ item[1] | markdownify }}</div>
-                          {% endif %}
-                        {% endif %}
-                      {% endif %}
-                    {% endfor %}
+                    <span class="venue" title="{{ paper.conference }}">{{ venue_label }}</span>
                   {% endif %}
-                </article>
+                  <div class="pub-body">
+                    <p class="pub-title">{{ paper.name }}</p>
+                    <p class="pub-authors">{{ paper.authors }}</p>
+                    {% if award_list.size > 0 %}
+                      <p class="pub-awards">
+                        {% for award in award_list %}<span class="award">{{ award }}</span>{% endfor %}
+                      </p>
+                    {% endif %}
+                    {% capture paper_links %}
+                      {% if paper.paper_link and paper.paper_link != "" %}<a href="{{ paper.paper_link | escape }}" target="_blank" rel="noreferrer">PDF</a>{% endif %}
+                      {% if paper.doi and paper.doi != "" %}<a href="https://doi.org/{{ paper.doi | escape }}" target="_blank" rel="noreferrer">DOI</a>{% endif %}
+                      {% if paper.repo_link and paper.repo_link != "" %}<a href="{{ paper.repo_link | escape }}" target="_blank" rel="noreferrer">Code</a>{% endif %}
+                    {% endcapture %}
+                    {% assign paper_links = paper_links | strip %}
+                    {% if paper_links != "" %}
+                      <p class="pub-meta">{{ paper_links }}</p>
+                    {% endif %}
+                  </div>
+                </li>
               {% endfor %}
-            </div>
-          </div>
-        </section>
-      {% endfor %}
-    </main>
+            {% endfor %}
+          </ol>
 
-    <footer id="footer">
-      <div class="section-shell footer-shell">
-        <span>updated {{ site.time | date: "%Y.%m.%d" }}</span>
-      </div>
-    </footer>
-  </div>
+        {% when "Talks" %}
+          <ul class="rows">
+            {% for talk in subject.contents %}
+              <li class="row">
+                <div class="row-main">
+                  <p class="row-title">{{ talk.talk_title }}</p>
+                  <p class="row-sub">
+                    {% if talk.venue_link and talk.venue_link != "" %}<a href="{{ talk.venue_link }}" target="_blank" rel="noreferrer">{{ talk.venue }}</a>{% else %}{{ talk.venue }}{% endif %}
+                    {%- if talk.pdf and talk.pdf != "" %}<span class="sep">·</span><a href="{{ talk.pdf | relative_url }}" target="_blank" rel="noreferrer">Slides</a>{% endif %}
+                  </p>
+                </div>
+                <span class="row-date">{{ talk.date }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+
+        {% else %}
+          <ul class="rows">
+            {% for item in subject.contents %}
+              {% assign title_parts = item.title | split: ", " %}
+              <li class="row">
+                <div class="row-main">
+                  {% if subject.subject == "Education" and title_parts.size > 1 %}
+                    {% assign school = title_parts[0] %}
+                    {% assign degree = item.title | remove_first: school | remove_first: ", " %}
+                    <p class="row-title">{{ degree }}</p>
+                    <p class="row-sub">{{ school }}</p>
+                  {% else %}
+                    <p class="row-title">{{ item.title }}</p>
+                  {% endif %}
+                  {% for entry in item %}
+                    {% assign key = entry[0] %}
+                    {% unless key == "title" or key == "date" %}
+                      {% if entry[1].first %}
+                        {% for line in entry[1] %}
+                          <p class="row-sub">{{ line | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+                        {% endfor %}
+                      {% else %}
+                        <p class="row-sub">{{ entry[1] | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+                      {% endif %}
+                    {% endunless %}
+                  {% endfor %}
+                </div>
+                {% if item.date %}<span class="row-date">{{ item.date }}</span>{% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+
+        {% endcase %}
+      </section>
+    {% endfor %}
+
+    <footer class="footer">Last updated {{ site.time | date: "%B %Y" }}</footer>
+  </main>
 </body>
-<script src="{{ 'assets/js/main.js' | prepend: site.baseurl }}"></script>
 </html>

@@ -1,5 +1,5 @@
 subject: Talks
-listing-order: 5
+listing-order: 3
 icon: "assets/img/clipboard-list.svg"
 contents:
   - talk_title: "TypeCare: Boosting Python Type Inference Models via Context-Aware Re-Ranking and Augmentation"
