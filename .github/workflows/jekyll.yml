@@ -29,7 +29,9 @@ concurrency:
 jobs:
   # Build job
   build:
-    runs-on: ubuntu-latest
+    # Pinned: the setup-ruby release below predates ubuntu-26.04 (now ubuntu-latest)
+    # and has no prebuilt Ruby for it, so the build fails there.
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
