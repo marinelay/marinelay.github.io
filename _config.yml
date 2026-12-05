@@ -5,6 +5,13 @@ icon_img: assets/img/icon.webp
 name: "Wonseok Oh"
 job: "Ph.D. Student"
 cv: "assets/files/cv.pdf"
+research_interests:
+  - Type Systems
+  - Python
+  - Static Analysis
+  - Program Repair
+  - AI4SE
+  - SE4AI
 
 # phone_number: 012-345-6789
 address: Seoul,&nbspSouth&nbspKorea

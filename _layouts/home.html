@@ -15,10 +15,46 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ 'assets/css/style.css' | relative_url }}">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+      } catch (e) {}
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest || !e.target.closest('.theme-toggle')) return;
+        var current = root.getAttribute('data-theme') ||
+          (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var next = current === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+    })();
+  </script>
+  <script src="{{ 'assets/js/game.js' | relative_url }}" defer></script>
 </head>
 
 <body>
+  <!-- psst: ↑ ↑ ↓ ↓ ← → ← → B A -->
+  {% assign paper_count = 0 %}
+  {% assign award_count = 0 %}
+  {% for group in site.data.Publications.contents %}
+    {% for paper in group.paper %}
+      {% assign paper_count = paper_count | plus: 1 %}
+      {% if paper.awards %}
+        {% assign award_count = award_count | plus: paper.awards.size %}
+      {% elsif paper.award %}
+        {% assign award_count = award_count | plus: 1 %}
+      {% endif %}
+    {% endfor %}
+  {% endfor %}
   <main class="page">
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
     <header class="intro">
       <div class="intro-text">
         <h1>{{ site.name }}</h1>
@@ -26,12 +62,24 @@
         <p class="bio">
           Ph.D. student in Computer Science at Korea University, working on programming languages, software engineering, and program analysis.
         </p>
+        {% if site.research_interests %}
+          <p class="interests">
+            <span class="interests-label">Research interests</span>
+            {{ site.research_interests | join: " · " }}
+          </p>
+        {% endif %}
         <nav class="links" aria-label="Contact and profiles">
           {% if site.email %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}
           {% if site.github_username %}<a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noreferrer">GitHub</a>{% endif %}
           <a href="https://scholar.google.com/citations?user=owToV1kAAAAJ&hl=ko&oi=ao" target="_blank" rel="noreferrer">Google Scholar</a>
           {% if site.cv %}<a href="{{ site.cv | relative_url }}" target="_blank" rel="noreferrer">CV</a>{% endif %}
         </nav>
+        <div class="hud game-only" aria-hidden="true">
+          <span>Papers ×{{ paper_count }}</span>
+          <span>Trophies ×{{ award_count }}</span>
+          <span class="hud-keys">↑↓ select · Enter open</span>
+          <button class="hud-exit" type="button">Esc · exit</button>
+        </div>
       </div>
       <img class="photo" src="{{ site.profile_img | relative_url }}" alt="{{ site.name }}">
     </header>
@@ -138,7 +186,7 @@
       </section>
     {% endfor %}
 
-    <footer class="footer">Last updated {{ site.time | date: "%B %Y" }}</footer>
+    <footer class="footer"><span class="game-only footer-game">Thanks for playing</span>Last updated {{ site.time | date: "%B %Y" }}</footer>
   </main>
 </body>
 </html>
