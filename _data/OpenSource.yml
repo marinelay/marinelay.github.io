@@ -1,0 +1,50 @@
+subject: Open Source Contributions
+listing-order: 3
+# Merged pull requests in third-party projects, ordered by GitHub stars.
+# Each name links to github.com/<repo>/pulls?q=is:pr+author:marinelay+is:merged unless url is set.
+contents:
+  - project: "CPython"
+    repo: python/cpython
+    stars: 78049
+    merged: 1
+  - project: "Git"
+    repo: gitgitgadget/git
+    stars: 64653
+    merged: 1
+    url: "https://github.com/gitgitgadget/git/pull/2317"
+  - project: "raylib"
+    repo: raysan5/raylib
+    stars: 35915
+    merged: 1
+  - project: "spaCy"
+    repo: explosion/spaCy
+    stars: 34126
+    merged: 1
+  - project: "python-telegram-bot"
+    repo: python-telegram-bot/python-telegram-bot
+    stars: 29631
+    merged: 1
+  - project: "hashcat"
+    repo: hashcat/hashcat
+    stars: 27475
+    merged: 3
+  - project: "radare2"
+    repo: radareorg/radare2
+    stars: 25591
+    merged: 11
+  - project: "Kivy"
+    repo: kivy/kivy
+    stars: 19035
+    merged: 1
+  - project: "SciPy"
+    repo: scipy/scipy
+    stars: 15284
+    merged: 1
+  - project: "FreeRDP"
+    repo: FreeRDP/FreeRDP
+    stars: 14111
+    merged: 3
+  - project: "pwntools"
+    repo: Gallopsled/pwntools
+    stars: 13922
+    merged: 2

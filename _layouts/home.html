@@ -134,6 +134,19 @@
             {% endfor %}
           </ol>
 
+        {% when "Open Source Contributions" %}
+          <ul class="oss">
+            {% for project in subject.contents %}
+              {% if project.url %}{% assign href = project.url %}{% else %}{% capture href %}https://github.com/{{ project.repo }}/pulls?q=is%3Apr+author%3A{{ site.github_username }}+is%3Amerged{% endcapture %}{% endif %}
+              {% if project.stars >= 10000 %}
+                {% assign stars = project.stars | divided_by: 1000 %}
+              {% else %}
+                {% assign stars = project.stars | divided_by: 100.0 | round | divided_by: 10.0 | remove: ".0" %}
+              {% endif %}
+              <li><a class="oss-chip" href="{{ href }}" target="_blank" rel="noreferrer" title="{{ project.merged }} merged PR{% if project.merged > 1 %}s{% endif %} · {{ project.repo }}">{{ project.project }}<span class="oss-stars">★ {{ stars }}k</span></a></li>
+            {% endfor %}
+          </ul>
+
         {% when "Talks" %}
           <ul class="rows">
             {% for talk in subject.contents %}

@@ -205,7 +205,7 @@ section {
 
 section h2 {
   margin: 0 0 4px;
-  color: var(--muted);
+  color: var(--accent);
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -365,6 +365,39 @@ a.venue:hover {
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+/* Open source contributions */
+
+.oss {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.oss-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.oss-chip:hover {
+  border-color: var(--faint);
+}
+
+.oss-stars {
+  color: var(--faint);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
 }
 
 .footer {
