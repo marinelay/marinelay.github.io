@@ -46,6 +46,13 @@ html[data-theme="dark"] {
 
 html {
   -webkit-text-size-adjust: 100%;
+  // No double-tap zoom, so the two taps that finish the secret code register as taps.
+  touch-action: manipulation;
+}
+
+html.konami-armed,
+html.konami-armed body {
+  overscroll-behavior-y: none;
 }
 
 body {

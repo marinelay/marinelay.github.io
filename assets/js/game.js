@@ -126,6 +126,8 @@
       progress = 0;
       setGameMode(!isOn());
     }
+    // While ↓ ↓ is expected, keep a swipe down at the top from pulling to refresh.
+    root.classList.toggle('konami-armed', progress === 2 || progress === 3);
   }
 
   document.addEventListener('keydown', function (e) {
@@ -160,17 +162,21 @@
     if (item) select(items().indexOf(item), false);
   });
 
+  // Phones: swipe ↑ ↑ ↓ ↓ ← → ← →, then tap twice for B A.
+  // iOS Safari can cancel a touch once it turns into a scroll, so the last
+  // touchmove position stands in when touchend never arrives.
   var touchStart = null;
-  document.addEventListener('touchstart', function (e) {
-    touchStart = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
-  }, { passive: true });
+  var touchLast = null;
 
-  document.addEventListener('touchend', function (e) {
+  function point(t) {
+    return { x: t.clientX, y: t.clientY };
+  }
+
+  function finishTouch(end) {
     if (!touchStart) return;
-    var touch = e.changedTouches[0];
-    var dx = touch.clientX - touchStart.x;
-    var dy = touch.clientY - touchStart.y;
-    touchStart = null;
+    var dx = end.x - touchStart.x;
+    var dy = end.y - touchStart.y;
+    touchStart = touchLast = null;
     var key;
     if (Math.max(Math.abs(dx), Math.abs(dy)) < 12) {
       key = progress === 8 ? 'b' : progress === 9 ? 'a' : 'tap';
@@ -180,6 +186,22 @@
       key = dy > 0 ? 'arrowdown' : 'arrowup';
     }
     feed(key);
+  }
+
+  document.addEventListener('touchstart', function (e) {
+    touchStart = touchLast = e.touches.length === 1 ? point(e.touches[0]) : null;
+  }, { passive: true });
+
+  document.addEventListener('touchmove', function (e) {
+    if (touchStart && e.touches.length === 1) touchLast = point(e.touches[0]);
+  }, { passive: true });
+
+  document.addEventListener('touchend', function (e) {
+    if (e.changedTouches.length) finishTouch(point(e.changedTouches[0]));
+  }, { passive: true });
+
+  document.addEventListener('touchcancel', function () {
+    if (touchLast) finishTouch(touchLast);
   }, { passive: true });
 
   document.addEventListener('click', function (e) {
